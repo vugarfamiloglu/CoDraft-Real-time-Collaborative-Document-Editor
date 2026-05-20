@@ -1,0 +1,36 @@
+version: "3.9"
+
+services:
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: codraft-server
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - DATABASE_PATH=/data/codraft.db
+      - JWT_SECRET=${JWT_SECRET:-change-me-in-production-must-be-long-and-random}
+      - JWT_EXPIRATION_DAYS=14
+      - ALLOWED_ORIGINS=http://localhost:5173
+      - PERSISTENCE_INTERVAL_MS=3000
+      - SNAPSHOT_INTERVAL_MINUTES=30
+      - ALLOW_OPEN_REGISTRATION=true
+    volumes:
+      - codraft-data:/data
+    restart: unless-stopped
+
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: codraft-client
+    ports:
+      - "5173:80"
+    depends_on:
+      - server
+    restart: unless-stopped
+
+volumes:
+  codraft-data:

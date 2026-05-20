@@ -1,0 +1,36 @@
+# Dependencies
+**/node_modules/
+
+# Build output
+server/dist/
+client/dist/
+client/.vite/
+
+# Env
+**/.env
+**/.env.local
+**/.env*.local
+
+# Database
+server/*.db
+server/*.db-journal
+server/*.db-shm
+server/*.db-wal
+
+# Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Docker
+docker-compose.override.yml
